@@ -38,7 +38,7 @@ let cle,E,choix,vid={},sig='';
 const h=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),n=x=>x==null?'—':Math.round(x).toLocaleString('fr-FR'),
 heure=t=>{const d=new Date(t*1e3),j=new Date().toDateString()==d.toDateString();return(j?'':d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})+' ')+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})};
 function msg(a,b){document.body.innerHTML=`<div class="msg"><h1>${a}</h1><p>${b}</p></div>`}
-async function ouvrir(f){const r=await fetch(B+f,{cache:'no-cache'});if(!r.ok)throw Error('reseau');const b=await r.arrayBuffer();return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},cle,b.slice(12))}
+async function ouvrir(f){const r=await fetch(B+f+(f=='etat.bin'?'?t='+Math.floor(Date.now()/3e4):''),{cache:'no-store'});if(!r.ok)throw Error('reseau');const b=await r.arrayBuffer();return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},cle,b.slice(12))}
 function bobine(c){let s='';for(let i=0;i<5;i++){const a=(i*72-88)*Math.PI/180,b=((i+1)*72-92)*Math.PI/180,p=t=>(32+27*Math.cos(t)).toFixed(1)+' '+(32+27*Math.sin(t)).toFixed(1);s+=`<path d="M${p(a)}A27 27 0 0 1 ${p(b)}" fill="none" stroke="${c.pas[i]?P[i]:'#33271f'}" stroke-width="6"/>`}
 for(let i=0;i<5;i++){const a=(i*72-54)*Math.PI/180;s+=`<circle cx="${(32+13*Math.cos(a)).toFixed(1)}" cy="${(32+13*Math.sin(a)).toFixed(1)}" r="4.5" fill="#0d0a08"/>`}
 return`<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="c" cx="32" cy="32" r="21" fill="#4a3a2d"/>${s}<circle cx="32" cy="32" r="3" fill="#0d0a08"/></svg>`}
