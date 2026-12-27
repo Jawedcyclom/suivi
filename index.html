@@ -11,9 +11,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}:focus
 /* l'ecran de cinema */
 .scene{position:relative;margin:8px -16px 0;padding:0 16px 40px;perspective:900px}
 .scene:after{content:"";position:absolute;inset:auto 0 0;height:88px;background:radial-gradient(60% 100% at 50% 0,#ffdca01f,transparent)}
-.ecran{position:relative;margin:auto;width:min(78vw,340px);aspect-ratio:9/13;background:#000;box-shadow:0 0 0 6px #1d1511,0 0 90px #ffc98545,0 24px 60px #000;overflow:hidden}
+.ecran{position:relative;z-index:1;margin:auto;width:min(78vw,340px);aspect-ratio:9/13;background:#000;box-shadow:0 0 0 6px #1d1511,0 0 90px #ffc98545,0 24px 60px #000;overflow:hidden}
 .ecran video{width:100%;height:100%;object-fit:cover;display:block}
-.lancer{position:absolute;inset:0;width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;padding:16px;background:linear-gradient(#0000 45%,#000d)}
+.lancer{position:absolute;inset:0;width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;padding:16px;background:linear-gradient(#0000 45%,#000d) center/cover}
 .lancer b{font:400 32px/32px T,serif}.lancer span{margin-top:12px;background:#ffc46b;color:#1b1006;padding:12px 16px;border-radius:6px;font-weight:700;line-height:20px}
 .fauteuils{position:relative;z-index:1;height:32px;margin:-4px 0 0;background:radial-gradient(circle at 50% 32px,#1c0f0d 23px,#0000 24px) 50% 0/56px 32px repeat-x}
 h1{font:400 32px/36px T,serif;text-wrap:balance;margin:8px 0 24px}
@@ -45,7 +45,7 @@ return`<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="c" cx="32" cy=
 function fiche(){const c=E.campagnes.find(x=>x.id==choix);if(!c)return'';const k=c.pas.lastIndexOf(true);return`<div class="fiche" aria-live="polite"><h3>${h(c.nom)}</h3><p>${h(c.note)}</p><dl><dt>Où elle en est</dt><dd>${k<0?'Pas commencée':N[k]}</dd><dt>Site</dt><dd>${h(c.site)||'—'}</dd><dt>Reste à gagner, tous clippeurs</dt><dd>${c.reste==null?'inconnu':n(c.reste)+' $'}</dd><dt>Vidéos gagnantes regardées</dt><dd>${c.videos}</dd><dt>Clips publiés</dt><dd>${c.clips}</dd></dl></div>`}
 function dessine(){const c=E.campagnes,k=i=>c.filter(x=>x.pas[i]).length,s=E.salle[0],vieux=Date.now()/1e3-E.envoye>3600;
 document.body.innerHTML=`<header class="haut ${vieux?'vieux':''}"><span><i></i>${vieux?'Le PC ne répond plus depuis':'À jour à'} ${heure(E.envoye)}</span><span>${E.pause?'En pause':''}</span></header>
-<section class="scene"><div class="ecran">${s?`<button class="lancer"><b>${h(s.titre)}</b><span>Regarder le montage</span></button>`:'<div class="lancer"><b>Aucun montage pour l’instant</b></div>'}</div><div class="fauteuils"></div></section>
+<section class="scene"><div class="ecran">${s?`<button class="lancer" style="${s.img?`background-image:linear-gradient(#0000 45%,#000e),url(${h(s.img)})`:''}"><b>${h(s.titre)}</b><span>Regarder le montage</span></button>`:'<div class="lancer"><b>Aucun montage pour l’instant</b></div>'}</div><div class="fauteuils"></div></section>
 <main><h1>${h(E.maintenant)}</h1>
 <div class="chiffres"><div><b>${n(E.publies)}</b><span>clips publiés</span></div><div><b>${n(E.vues)}</b><span>vues</span></div><div><b>${n(E.recu||0)} $</b><span>reçus</span></div></div>
 ${E.prevision?`<p class="prev">Une fois lancé à ${E.prevision.rythme} clips par jour : <b>${n(E.prevision.bas)} à ${n(E.prevision.haut)} $ par mois</b>. C'est une hypothèse, rien n'est encore mesuré.</p>`:''}
