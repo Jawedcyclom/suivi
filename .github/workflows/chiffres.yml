@@ -1,6 +1,6 @@
 name: chiffres
 on:
-  schedule: [{cron: "11,31,51 * * * *"}]
+  schedule: [{cron: "13,33,53 * * * *"}]
   workflow_dispatch:
 permissions: {contents: write}
 concurrency: {group: chiffres, cancel-in-progress: false}
