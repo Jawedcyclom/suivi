@@ -1,8 +1,8 @@
 name: chiffres
 on:
-  schedule: [{cron: "13,33,53 * * * *"}]
+  schedule: [{cron: "13,33,53 * * * *"}]   # filet : GitHub ne le lance en vrai que toutes les 4 a 8 h (mesure le 30/12)
   workflow_dispatch:
-permissions: {contents: write}
+permissions: {contents: write, actions: write}
 concurrency: {group: chiffres, cancel-in-progress: false}
 jobs:
   releve:
@@ -35,3 +35,13 @@ jobs:
           git init -q -b chiffres && git add chiffres.bin
           git -c user.name=suivi -c user.email=suivi@users.noreply.github.com commit -q -m chiffres
           git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" chiffres
+  relance:   # le vrai reveil : attend 30 min (minuterie de l'environnement "attente", aucune machine occupee) puis lance le releve suivant
+    needs: releve
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: {name: attente, deployment: false}
+    steps:
+      - run: gh workflow run chiffres.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
